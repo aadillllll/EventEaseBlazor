@@ -1,0 +1,33 @@
+﻿@page "/events"
+
+<h3>EventEase – Event Registration</h3>
+
+<input placeholder="Event Name" @bind="EventName" />
+<br />
+<br />
+
+<input placeholder="Location" @bind="Location" />
+<br />
+<br />
+
+<button @onclick="Register">Register</button>
+
+<p>@Message</p>
+
+@code {
+    string EventName;
+    string Location;
+    string Message;
+
+    void Register()
+    {
+        if (string.IsNullOrWhiteSpace(EventName))
+        {
+            Message = "Please enter an event name.";
+        }
+        else
+        {
+            Message = $"Registered for {EventName} at {Location}";
+        }
+    }
+}
